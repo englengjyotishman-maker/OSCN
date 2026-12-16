@@ -1,0 +1,156 @@
+# EXPERIMENT 7
+## Automate Docker Image Building Using GitHub Actions
+
+### Aim
+To automate the building of a Docker image whenever code is pushed to a GitHub repository using GitHub Actions.
+
+### Requirements
+- Windows CMD
+- VS Code
+- Git
+- GitHub account
+- GitHub repository
+- Internet connection
+
+### Step 1: Open the existing project
+
+Open Command Prompt and execute:
+
+```cmd
+cd %USERPROFILE%\MyWebsite
+code .
+```
+
+This opens the MyWebsite project in VS Code.
+
+### Step 2: Create an HTML file
+
+Inside VS Code:
+
+1. Create a new file named `index.html`.
+2. Add the following code:
+
+```html
+<html>
+<head>
+    <title>My Docker Website</title>
+</head>
+<body>
+    <h1>Hello! Welcome to Docker.</h1>
+    <p>My first automated Docker build.</p>
+</body>
+</html>
+```
+
+Save the file.
+
+### Step 3: Create a Dockerfile
+
+1. Create a new file named `Dockerfile` (without any extension).
+2. Add the following code:
+
+```dockerfile
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+```
+
+Save the file.
+
+### Step 4: Create the GitHub Actions workflow
+
+Inside your project, create the following folder structure:
+
+```text
+MyWebsite
+   |
+   |-- index.html
+   |-- Dockerfile
+   |
+   |-- .github
+        |
+        |-- workflows
+             |
+             |-- docker-build.yml
+```
+
+Create a file named `docker-build.yml` inside the workflows folder.
+
+Add this code:
+
+```yaml
+name: Docker Image Build
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t mywebsite:latest .
+```
+
+Save the file.
+
+### Step 5: Open the VS Code terminal
+
+In VS Code:
+
+1. Click Terminal.
+2. Select New Terminal.
+
+Make sure the terminal is inside the MyWebsite project folder.
+
+### Step 6: Add the files to Git
+
+Execute:
+
+```bash
+git add .
+```
+
+This stages all the new and modified files.
+
+### Step 7: Commit the changes
+
+Execute:
+
+```bash
+git commit -m "Added Docker build workflow"
+```
+
+This saves the changes in Git.
+
+### Step 8: Push the changes to GitHub
+
+Execute:
+
+```bash
+git push origin main
+```
+
+This uploads the changes to your GitHub repository.
+
+### Step 9: Verify the GitHub Actions workflow
+
+1. Open your GitHub repository in Brave.
+2. Click the Actions tab.
+3. Find Docker Image Build.
+4. Open the latest workflow run.
+5. Check whether it displays a green tick.
+
+A green tick indicates that the automated Docker image build was successful.
+
+### Result
+
+Successfully created and executed a GitHub Actions workflow to automatically build a Docker image whenever code is pushed to the main branch.
+
+---
