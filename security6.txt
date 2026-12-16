@@ -1,0 +1,70 @@
+Exp.6 Orchestrate a web app and postgreSQL database using docker compose.
+
+Step 2: Create a project folder
+mkdir DockerCompose
+cd DockerCompose
+
+Step 3: Create a Compose file
+nano docker-compose.yml
+
+Paste:
+services:
+  db:
+    image: postgres:15
+    container_name: mydatabase
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+
+Save using Ctrl + O, Enter, and Ctrl + X.
+Step 4: Start PostgreSQL
+docker compose up -d
+
+This downloads the PostgreSQL image if needed and starts the database container.
+Step 5: Check running containers
+docker ps
+
+You should see mydatabase running.
+Step 6: Access PostgreSQL
+docker exec -it mydatabase psql -U admin -d mydb
+
+You should enter the PostgreSQL command-line interface.
+Step 7: Create a table
+Execute:
+CREATE TABLE students (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50)
+);
+
+Step 8: Insert data
+INSERT INTO students (name) VALUES ('Rahul');
+
+Step 9: Display the data
+SELECT * FROM students;
+
+Expected output:
+ id | name
+----+-------
+  1 | Rahul
+
+Step 10: Exit PostgreSQL
+\q
+
+Step 11: Stop the services
+docker compose down
+
+Expected result
+Successfully create and run a PostgreSQL database using Docker Compose, create a table, insert records and retrieve them.
+
+Important: In Play with Docker, check whether Docker Compose is available using:
+docker compose version
+
+If it isn't available, we'll troubleshoot that before executing the experiment.
