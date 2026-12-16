@@ -1,0 +1,95 @@
+# EXPERIMENT 3
+## Automate Code Linting Using GitHub Actions
+
+### Aim
+To automate code checking (linting) whenever code is pushed to GitHub using GitHub Actions.
+
+### Requirements
+- Windows CMD
+- VS Code
+- Git
+- GitHub account
+
+### Step 1: Open the project
+
+Open CMD and execute:
+
+```cmd
+cd %USERPROFILE%\MyWebsite
+code .
+```
+
+### Step 2: Create a workflow folder
+
+Inside VS Code, create this folder structure:
+
+```text
+.github/
+   workflows/
+```
+
+Inside `workflows`, create a file named `ci.yml`.
+
+### Step 3: Add workflow code
+
+Paste the following code into `ci.yml`:
+
+```yaml
+name: My First CI Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install flake8
+        run: pip install flake8
+
+      - name: Run linting
+        run: flake8 .
+```
+
+Save the file.
+
+### Step 4: Add and commit the file
+
+Open the VS Code terminal and execute:
+
+```bash
+git add .
+git commit -m "Added GitHub Actions workflow"
+```
+
+### Step 5: Push to GitHub
+
+Execute:
+
+```bash
+git push origin main
+```
+
+### Step 6: Verify the workflow
+
+1. Open your GitHub repository in Brave.
+2. Click the Actions tab.
+3. Open `My First CI Workflow`.
+4. Check for a green tick.
+
+A green tick indicates that the workflow completed successfully.
+
+### Result
+
+Successfully created and executed a GitHub Actions workflow to automate code linting whenever changes are pushed to the main branch.
