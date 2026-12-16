@@ -1,0 +1,159 @@
+# EXPERIMENT 4
+## Build and Run a Docker Container Using a Dockerfile
+
+### Aim
+To create a Docker image using a Dockerfile and run it as a Docker container.
+
+### Requirements
+- Computer with internet connection
+- Play with Docker account
+- Web browser
+
+### Step 1: Open Play with Docker
+
+1. Open Brave browser.
+2. Visit https://labs.play-with-docker.com/
+3. Log in using your Docker account.
+4. Click Start.
+5. Click Add New Instance.
+
+A Linux terminal will appear.
+
+### Step 2: Check Docker installation
+
+Execute:
+
+```bash
+docker --version
+```
+
+This checks whether Docker is available.
+
+### Step 3: Create a project directory
+
+Execute:
+
+```bash
+mkdir DockerExperiment
+cd DockerExperiment
+```
+
+This creates a folder named DockerExperiment and enters it.
+
+### Step 4: Create an HTML file
+
+Execute:
+
+```bash
+nano index.html
+```
+
+Write the following code:
+
+```html
+<html>
+<head>
+    <title>My Docker Website</title>
+</head>
+<body>
+    <h1>Hello! Welcome to Docker.</h1>
+    <p>My first Docker application.</p>
+</body>
+</html>
+```
+
+Save the file:
+- Press CTRL + O.
+- Press Enter.
+- Press CTRL + X.
+
+### Step 5: Create a Dockerfile
+
+Execute:
+
+```bash
+nano Dockerfile
+```
+
+Write the following instructions:
+
+```dockerfile
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+Save the file using CTRL + O, Enter and CTRL + X.
+
+### Step 6: Verify the files
+
+Execute:
+
+```bash
+ls
+```
+
+You should see:
+
+```text
+Dockerfile
+index.html
+```
+
+### Step 7: Build the Docker image
+
+Execute:
+
+```bash
+docker build -t mywebsite .
+```
+
+This creates a Docker image named mywebsite.
+
+### Step 8: Check the Docker image
+
+Execute:
+
+```bash
+docker images
+```
+
+You should see your newly created image named `mywebsite`.
+
+### Step 9: Run the Docker container
+
+Execute:
+
+```bash
+docker run -d -p 8080:80 --name mycontainer mywebsite
+```
+
+This starts a container using your Docker image.
+
+### Step 10: Verify the running container
+
+Execute:
+
+```bash
+docker ps
+```
+
+You should see your container named `mycontainer` running.
+
+### Step 11: Open the website
+
+1. Go to the Play with Docker interface.
+2. Find the port access option.
+3. Open port 8080.
+4. Your website should appear in a new browser tab.
+
+You should see:
+
+"Hello! Welcome to Docker."
+
+### Result
+
+Successfully created a Dockerfile, built a Docker image and executed it as a running Docker container using Play with Docker.
+
+
