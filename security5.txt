@@ -1,0 +1,179 @@
+# EXPERIMENT 5
+## Build and Tag Docker Images
+
+### Aim
+To build a Docker image from a Dockerfile and create different tags for the same image.
+
+### Requirements
+- Windows computer
+- Docker Desktop
+- Command Prompt (CMD)
+- Internet connection
+
+### Step 1: Start Docker Desktop
+
+1. Open Docker Desktop.
+2. Wait until Docker Engine is running.
+3. Open Command Prompt.
+
+Check Docker installation:
+
+```cmd
+docker --version
+```
+
+### Step 2: Create a project directory
+
+Execute:
+
+```cmd
+mkdir DockerExperiment5
+cd DockerExperiment5
+```
+
+This creates and opens the project folder.
+
+### Step 3: Create an HTML file
+
+Execute:
+
+```cmd
+notepad index.html
+```
+
+If Notepad asks whether to create a new file, click Yes.
+
+Write the following code:
+
+```html
+<html>
+<head>
+    <title>Docker Experiment 5</title>
+</head>
+<body>
+    <h1>Welcome to Docker Image Building!</h1>
+</body>
+</html>
+```
+
+Save and close the file.
+
+### Step 4: Create a Dockerfile
+
+Execute:
+
+```cmd
+notepad Dockerfile
+```
+
+Write the following instructions:
+
+```dockerfile
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+Save the file.
+
+IMPORTANT: Make sure the filename is `Dockerfile`, not `Dockerfile.txt`.
+
+### Step 5: Verify the files
+
+Execute:
+
+```cmd
+dir
+```
+
+You should see:
+
+```text
+Dockerfile
+index.html
+```
+
+### Step 6: Build the Docker image
+
+Execute:
+
+```cmd
+docker build -t mywebsite:v1 .
+```
+
+This creates a Docker image named `mywebsite` with version tag `v1`.
+
+### Step 7: Check the Docker image
+
+Execute:
+
+```cmd
+docker images
+```
+
+You should see an image named `mywebsite` with the tag `v1`.
+
+### Step 8: Create another image tag
+
+Execute:
+
+```cmd
+docker tag mywebsite:v1 mywebsite:v2
+```
+
+This creates another tag called `v2` for the same image.
+
+### Step 9: Verify both tags
+
+Execute:
+
+```cmd
+docker images
+```
+
+You should now see:
+
+```text
+REPOSITORY    TAG
+mywebsite     v1
+mywebsite     v2
+```
+
+Both tags will normally have the same IMAGE ID because they refer to the same image.
+
+### Step 10: Run the Docker container
+
+Execute:
+
+```cmd
+docker run -d -p 8081:80 --name website5 mywebsite:v1
+```
+
+This starts a container using the `v1` image.
+
+### Step 11: Verify the running container
+
+Execute:
+
+```cmd
+docker ps
+```
+
+You should see a running container named `website5`.
+
+### Step 12: Open the website
+
+Open Brave or any browser and visit:
+
+```text
+http://localhost:8081
+```
+
+You should see:
+
+"Welcome to Docker Image Building!"
+
+### Result
+
+Successfully built a Docker image, created multiple tags for the image and ran a Docker container using the locally installed Docker environment.
